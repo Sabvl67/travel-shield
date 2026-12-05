@@ -5,7 +5,7 @@ OUT = sys.argv[1]
 DOMAIN = "https://REPLACE-WITH-DOMAIN"
 PH = lambda t: f'<span class="placeholder">[PLACEHOLDER: {t}]</span>'
 CONTACT_NAME = "Travel Shield"
-CONTACT_EMAIL = PH("contact email")
+CONTACT_EMAIL = '<a href="mailto:cind.vo@gmail.com">cind.vo@gmail.com</a>'
 RESPONSE = "within 3 days"
 MIN_AGE = "16"
 INSTALL_URL = "#install"  # PLACEHOLDER until the Marketplace listing exists
@@ -150,7 +150,7 @@ PRIVACY = f"""
 <p>Last updated: {PH("date")}</p>
 
 <h2>Who we are</h2>
-<p>Travel Shield is run by {PH("owner legal name, required for a privacy policy")}, based in Calgary, Alberta, Canada. Contact: {CONTACT_EMAIL}.</p>
+<p>Travel Shield is run by Anh Vo, based in Calgary, Alberta, Canada. Contact: {CONTACT_EMAIL}.</p>
 
 <h2>What the Google Calendar add-on uses</h2>
 <table>

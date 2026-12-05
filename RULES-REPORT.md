@@ -29,7 +29,7 @@ Scope: Google Calendar add-on (`addon/`) and homepage with legal pages (`site/`)
 | Thank you page after inquiries | Not applicable (no form; contact by email) |
 | 5 FAQs | Done, need owner approval |
 | Response time | Done ("within 3 days", owner approved) |
-| Contact name and method | Name "Travel Shield" done; email not done |
+| Contact name and method | Done: Travel Shield, cind.vo@gmail.com |
 | Breadcrumbs and internal links | Done on legal pages |
 
 ## SEO
