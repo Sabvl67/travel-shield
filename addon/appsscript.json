@@ -1,0 +1,48 @@
+{
+  "timeZone": "America/Edmonton",
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "dependencies": {
+    "enabledAdvancedServices": [
+      { "userSymbol": "Calendar", "version": "v3", "serviceId": "calendar" }
+    ]
+  },
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/calendar.addons.execute",
+    "https://www.googleapis.com/auth/calendar.addons.current.event.read",
+    "https://www.googleapis.com/auth/calendar.events",
+    "https://www.googleapis.com/auth/script.scriptapp",
+    "https://www.googleapis.com/auth/script.locale"
+  ],
+  "addOns": {
+    "common": {
+      "name": "Travel Shield",
+      "logoUrl": "https://www.gstatic.com/images/icons/material/system/1x/flight_black_48dp.png",
+      "layoutProperties": { "primaryColor": "#0F5E5A", "secondaryColor": "#0F5E5A" },
+      "useLocaleFromApp": true,
+      "homepageTrigger": { "runFunction": "onHomepage", "enabled": true },
+      "openLinkUrlPrefixes": [
+        "https://travel.gc.ca/",
+        "https://www.canada.ca/",
+        "https://antifraudcentre-centreantifraude.ca/",
+        "https://support.apple.com/",
+        "https://support.google.com/",
+        "https://support.microsoft.com/",
+        "https://www.samsung.com/ca/",
+        "https://www.rbcroyalbank.com/",
+        "https://www.td.com/",
+        "https://www.scotiabank.com/",
+        "https://www.bmo.com/",
+        "https://www.cibc.com/",
+        "https://www.desjardins.com/",
+        "https://nbc.ca/",
+        "https://www.tangerine.ca/",
+        "https://REPLACE-WITH-DOMAIN/"
+      ]
+    },
+    "calendar": {
+      "currentEventAccess": "READ",
+      "eventOpenTrigger": { "runFunction": "onEventOpen" }
+    }
+  }
+}
