@@ -2,7 +2,8 @@
 import sys, json, os
 
 OUT = sys.argv[1]
-DOMAIN = "https://REPLACE-WITH-DOMAIN"
+DOMAIN = "https://sabvl67.github.io/travel-shield"  # change when a custom domain is connected
+B = "/travel-shield/"  # site base path; set to "/" on a custom domain
 PH = lambda t: f'<span class="placeholder">[PLACEHOLDER: {t}]</span>'
 CONTACT_NAME = "Travel Shield"
 CONTACT_EMAIL = '<a href="mailto:cind.vo@gmail.com">cind.vo@gmail.com</a>'
@@ -14,7 +15,7 @@ def page(slug, title, desc, body, crumbs=None, schema=None):
     crumb_html = ""
     crumb_ld = ""
     if crumbs:
-        crumb_html = f'<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">{crumbs}</span></nav>'
+        crumb_html = f'<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="{B}">Home</a> / <span aria-current="page">{crumbs}</span></nav>'
         crumb_ld = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": DOMAIN + "/"},
             {"@type": "ListItem", "position": 2, "name": crumbs, "item": f"{DOMAIN}/{slug}"}]})
@@ -28,35 +29,35 @@ def page(slug, title, desc, body, crumbs=None, schema=None):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{B}assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{DOMAIN}/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="{B}assets/style.css">
 {ld}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-  <a class="brand" href="/"><img src="/assets/favicon.svg" alt="" width="24" height="24">Travel Shield</a>
-  <nav class="top" aria-label="Main"><a href="/#how">How it works</a><a href="/#privacy">Privacy</a><a href="/#faq">FAQ</a><a href="/#contact">Contact</a></nav>
+  <a class="brand" href="{B}"><img src="{B}assets/favicon.svg" alt="" width="24" height="24">Travel Shield</a>
+  <nav class="top" aria-label="Main"><a href="{B}#how">How it works</a><a href="{B}#privacy">Privacy</a><a href="{B}#faq">FAQ</a><a href="{B}#contact">Contact</a></nav>
 </div></header>
 {crumb_html}
 <main id="main">
 {body}
 </main>
 <footer class="site"><div class="wrap">
-  <p><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms</a><a href="/cookies.html">Cookie policy</a><a href="/#contact">Contact</a><button type="button" class="linklike" id="cookie-settings">Cookie settings</button></p>
+  <p><a href="{B}privacy.html">Privacy policy</a><a href="{B}terms.html">Terms</a><a href="{B}cookies.html">Cookie policy</a><a href="{B}#contact">Contact</a><button type="button" class="linklike" id="cookie-settings">Cookie settings</button></p>
   <p>Travel Shield is free. It links to official sources and does not replace advice from your bank, insurer or the Government of Canada.</p>
 </div></footer>
 <div id="consent" role="dialog" aria-labelledby="consent-title" hidden>
-  <p id="consent-title"><strong>Can we use analytics cookies?</strong> Google Analytics helps us see which pages people use. It sets cookies and sends your visit data to Google. Nothing loads unless you allow it. <a href="/cookies.html">Cookie policy</a></p>
+  <p id="consent-title"><strong>Can we use analytics cookies?</strong> Google Analytics helps us see which pages people use. It sets cookies and sends your visit data to Google. Nothing loads unless you allow it. <a href="{B}cookies.html">Cookie policy</a></p>
   <div class="row"><button class="btn" id="consent-allow" type="button">Allow analytics</button><button class="btn secondary" id="consent-deny" type="button">No thanks</button></div>
 </div>
-<script src="/assets/consent.js"></script>
+<script src="{B}assets/consent.js"></script>
 </body>
 </html>
 """
@@ -120,7 +121,7 @@ INDEX = f"""
     <li>No card numbers, passwords, account logins or passport details. Ever.</li>
     <li>No ads. Your data is never sold.</li>
   </ul>
-  <p><a href="/privacy.html">Read the full privacy policy</a></p>
+  <p><a href="{B}privacy.html">Read the full privacy policy</a></p>
 </div></section>
 
 <section id="install"><div class="wrap">
@@ -176,7 +177,7 @@ PRIVACY = f"""
 </ul>
 
 <h2>This website</h2>
-<p>The website uses Google Analytics only if you click "Allow analytics". See the <a href="/cookies.html">cookie policy</a>. Our site host may keep standard server logs ({PH("hosting provider and log retention")}).</p>
+<p>The website uses Google Analytics only if you click "Allow analytics". See the <a href="{B}cookies.html">cookie policy</a>. Our site host may keep standard server logs ({PH("hosting provider and log retention")}).</p>
 
 <h2>How long we keep data</h2>
 <p>Trips are deleted automatically 30 days after they end. Your answers stay until you delete them. Choose "Delete my data and Travel Shield reminders" in the add-on to delete everything at once, then uninstall the add-on.</p>
@@ -234,11 +235,11 @@ COOKIES = f"""
 </div>
 """
 
-NOTFOUND = """
+NOTFOUND = f"""
 <div class="wrap hero">
   <h1>We couldn't find that page</h1>
   <p class="lead">The link may be old or mistyped.</p>
-  <a class="btn" href="/">Go to the Travel Shield home page</a>
+  <a class="btn" href="{B}">Go to the Travel Shield home page</a>
 </div>
 """
 

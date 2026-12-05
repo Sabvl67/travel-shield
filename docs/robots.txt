@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://sabvl67.github.io/travel-shield/sitemap.xml

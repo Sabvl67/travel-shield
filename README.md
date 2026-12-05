@@ -7,7 +7,7 @@ addon/
   Code.js           detection, reminders, side panel cards
   Checklist.js      checklist items and official links (checked 2026-12-05)
   appsscript.json   manifest: scopes, triggers, allowed link domains
-site/               homepage, privacy, terms, cookies, 404, robots, sitemap
+docs/               homepage, privacy, terms, cookies, 404, robots, sitemap
   _build_pages.py   regenerates the HTML pages (edit text here, then run it)
 ```
 
@@ -26,8 +26,8 @@ Note: the side panel only exists in Calendar on the web. The reminder events it 
 
 ## Before the public launch
 
-1. **Domain and site**: buy the domain, host `site/` on any static host (Cloudflare Pages, Netlify or GitHub Pages all serve `404.html`). Replace every `REPLACE-WITH-DOMAIN` in `site/_build_pages.py`, `addon/Code.js` and `addon/appsscript.json`.
-2. **Fill placeholders**: contact name and email, response time, minimum age, GA4 ID in `site/assets/consent.js`, Marketplace link. Search for `PLACEHOLDER`.
+1. **Domain**: the site is live for free at https://sabvl67.github.io/travel-shield/ (GitHub Pages, from `docs/` on `main`). Google's OAuth verification needs a domain you own, so before going public: buy one, connect it in repo Settings > Pages, set `DOMAIN` and `B = "/"` in `docs/_build_pages.py`, rerun it, and update the URL in `addon/Code.js` (`PRIVACY_URL`) and `addon/appsscript.json`.
+2. **Fill placeholders**: GA4 ID in `docs/assets/consent.js`, dates, hosting log note, Marketplace link. Search for `PLACEHOLDER`.
 3. **Legal review**: privacy, terms and cookie pages are drafts.
 4. **Google Cloud project**: create a standard Cloud project, link it in Apps Script Project Settings, enable the Google Calendar API and the Google Workspace Marketplace SDK.
 5. **OAuth consent screen**: app name, logo, homepage, privacy and terms URLs on your verified domain. Submit for verification of the `calendar.events` scope (sensitive). Google asks for a short demo video showing each permission in use.

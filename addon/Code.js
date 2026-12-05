@@ -9,7 +9,7 @@
  * All state lives in this user's UserProperties. Nothing is sent anywhere else.
  */
 
-var PRIVACY_URL = 'https://REPLACE-WITH-DOMAIN/privacy.html'; // TODO: owner domain
+var PRIVACY_URL = 'https://sabvl67.github.io/travel-shield/privacy.html'; // update when a custom domain is connected
 var SCAN_DAYS_AHEAD = 365;
 var SAME_TRIP_DAYS = 2;      // connecting flights within this many days = same departure
 var RETURN_WINDOW_DAYS = 120; // a flight home within this window ends the trip
